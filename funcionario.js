@@ -1,15 +1,9 @@
-// ========================================
-// VARIÁVEIS GLOBAIS
-// ========================================
-
 let contaAtual;
 let funcionariosCadastrados = [];
 let ordensPorId = new Map();
 
 
-// ========================================
-// SELETOR DE ORDENS DE SERVIÇO
-// ========================================
+
 
 function carregarSeletorOrdens(ordens) {
 
@@ -74,9 +68,7 @@ function carregarSeletorOrdens(ordens) {
 }
 
 
-// ========================================
-// LISTAR ORDENS DE SERVIÇO
-// ========================================
+
 
 async function carregarOrdensFuncionario() {
 
@@ -86,7 +78,6 @@ async function carregarOrdensFuncionario() {
 
         const ordens = await resposta.json();
 
-        // ARMAZENAR ORDENS PARA CONSULTA DO MOTIVO
 
         ordensPorId = new Map(
             ordens.map(ordem => [Number(ordem.id), ordem])
@@ -120,7 +111,6 @@ async function carregarOrdensFuncionario() {
                 ordem.nomeFuncionario?.trim()
                 || "Funcionário #" + ordem.idFuncionario;
 
-            // IDENTIFICAR MOTIVO DA REVISÃO
 
             const motivo = String(ordem.motivo ?? "").trim();
 
@@ -219,9 +209,7 @@ async function carregarOrdensFuncionario() {
 }
 
 
-// ========================================
-// VISUALIZAR MOTIVO DA REVISÃO
-// ========================================
+
 
 function verMotivoRevisao(id) {
 
@@ -240,7 +228,6 @@ function verMotivoRevisao(id) {
         return;
     }
 
-    // PREENCHER INFORMAÇÕES DA ORDEM
 
     $("modal-motivo-ordem").textContent =
         "#" + ordem.id;
@@ -249,21 +236,17 @@ function verMotivoRevisao(id) {
         ordem.nomeVeiculo?.trim()
         || "Veículo #" + ordem.idCarro;
 
-    // EXIBIR TEXTO INFORMADO PELO CLIENTE
 
     $("modal-motivo-texto").textContent =
         String(ordem.motivo ?? "").trim()
         || "Não informado.";
 
-    // ABRIR MODAL
 
     modal.showModal();
 }
 
 
-// ========================================
-// ATUALIZAR STATUS DA ORDEM
-// ========================================
+
 
 async function atualizarStatus(id, status) {
 
@@ -299,13 +282,10 @@ async function atualizarStatus(id, status) {
 }
 
 
-// ========================================
-// CLIENTES
-// ========================================
+
 
 async function carregarClientes() {
 
-    // SOMENTE ADMINISTRADORES PODEM CARREGAR CLIENTES
 
     if (
         String(contaAtual?.nivel).toUpperCase()
@@ -345,9 +325,7 @@ async function carregarClientes() {
 }
 
 
-// ========================================
-// VERIFICAR SITUAÇÃO DO ESTOQUE
-// ========================================
+
 
 function verificarSituacaoEstoque(peca) {
 
@@ -378,9 +356,7 @@ function verificarSituacaoEstoque(peca) {
 }
 
 
-// ========================================
-// LIMITAR QUANTIDADE PELO ESTOQUE
-// ========================================
+
 
 function atualizarLimiteQuantidade() {
 
@@ -423,9 +399,7 @@ function atualizarLimiteQuantidade() {
 }
 
 
-// ========================================
-// SELETOR DE PEÇAS DO ESTOQUE
-// ========================================
+
 
 function carregarSeletorPecas(pecas) {
 
@@ -485,9 +459,91 @@ function carregarSeletorPecas(pecas) {
 }
 
 
-// ========================================
-// CARREGAR ESTOQUE
-// ========================================
+
+
+
+
+let pecasEstoque = [];
+
+function normalizarPesquisaEstoque(valor) {
+
+    return String(valor ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+
+function renderizarEstoque() {
+
+    const pesquisa = normalizarPesquisaEstoque(
+        $("pesquisa-peca").value
+    );
+
+    const pecasFiltradas = pecasEstoque.filter(peca =>
+
+        normalizarPesquisaEstoque(peca.nome)
+            .includes(pesquisa)
+    );
+
+    const tabela = $("tabela-estoque");
+
+    tabela.innerHTML = "";
+
+    $("contador-pecas").textContent =
+        `${pecasFiltradas.length} de ${pecasEstoque.length} peças encontradas`;
+
+    if (pecasFiltradas.length === 0) {
+
+        tabela.innerHTML = `
+            <tr>
+                <td colspan="7" class="estoque-sem-resultados">
+                    Nenhuma peça encontrada.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    pecasFiltradas.forEach(peca => {
+
+        const situacao = verificarSituacaoEstoque(peca);
+
+        tabela.innerHTML += `
+            <tr>
+
+                <td>${peca.id}</td>
+
+                <td>${escapar(peca.nome)}</td>
+
+                <td>${peca.quantidade}</td>
+
+                <td>${peca.estoqueMinimo}</td>
+
+                <td>${formatarMoeda(peca.valorUnitario)}</td>
+
+                <td class="${situacao.classe}">
+                    ${situacao.texto}
+                </td>
+
+                <td>
+                    <button
+                        class="btn-status"
+                        onclick="deletarPeca(${peca.id})">
+
+                        Excluir
+
+                    </button>
+                </td>
+
+            </tr>
+        `;
+    });
+}
+
+
 
 async function carregarEstoque() {
 
@@ -495,50 +551,13 @@ async function carregarEstoque() {
 
         const resposta = await apiFetch(API + "/pecas");
 
-        const pecas = await resposta.json();
+        pecasEstoque = await resposta.json();
 
-        carregarSeletorPecas(pecas);
+        carregarSeletorPecas(pecasEstoque);
 
-        const tabela = $("tabela-estoque");
+        $("total-pecas").innerText = pecasEstoque.length;
 
-        tabela.innerHTML = "";
-
-        pecas.forEach(peca => {
-
-            const situacao = verificarSituacaoEstoque(peca);
-
-            tabela.innerHTML += `
-                <tr>
-
-                    <td>${peca.id}</td>
-
-                    <td>${escapar(peca.nome)}</td>
-
-                    <td>${peca.quantidade}</td>
-
-                    <td>${peca.estoqueMinimo}</td>
-
-                    <td>${formatarMoeda(peca.valorUnitario)}</td>
-
-                    <td class="${situacao.classe}">
-                        ${situacao.texto}
-                    </td>
-
-                    <td>
-                        <button
-                            class="btn-status"
-                            onclick="deletarPeca(${peca.id})">
-
-                            Excluir
-
-                        </button>
-                    </td>
-
-                </tr>
-            `;
-        });
-
-        $("total-pecas").innerText = pecas.length;
+        renderizarEstoque();
 
     } catch (erro) {
 
@@ -547,9 +566,6 @@ async function carregarEstoque() {
 }
 
 
-// ========================================
-// CADASTRAR PEÇA
-// ========================================
 
 async function cadastrarPeca() {
 
@@ -614,9 +630,7 @@ async function cadastrarPeca() {
 }
 
 
-// ========================================
-// EXCLUIR PEÇA
-// ========================================
+
 
 async function deletarPeca(id) {
 
@@ -644,9 +658,7 @@ async function deletarPeca(id) {
 }
 
 
-// ========================================
-// LIMPAR FORMULÁRIO DE PEÇAS
-// ========================================
+
 
 function limparFormularioPeca() {
 
@@ -660,9 +672,7 @@ function limparFormularioPeca() {
 }
 
 
-// ========================================
-// SELETOR DE SERVIÇOS
-// ========================================
+
 
 async function carregarSeletorServicos(servicos) {
 
@@ -759,9 +769,7 @@ async function carregarSeletorServicos(servicos) {
 }
 
 
-// ========================================
-// LISTAR SERVIÇOS EXECUTADOS
-// ========================================
+
 
 async function carregarServicos() {
 
@@ -841,9 +849,7 @@ async function carregarServicos() {
 }
 
 
-// ========================================
-// SELETOR DE FUNCIONÁRIOS NOS SERVIÇOS
-// ========================================
+
 
 async function carregarSeletorFuncionariosServico() {
 
@@ -921,10 +927,6 @@ async function carregarSeletorFuncionariosServico() {
 }
 
 
-// ========================================
-// CADASTRAR SERVIÇO
-// ========================================
-
 async function cadastrarServico() {
 
     const idOrdemServico = $("idOrdemServico").value;
@@ -947,7 +949,6 @@ async function cadastrarServico() {
         return;
     }
 
-    // VALIDAR NOVO LIMITE DA DESCRIÇÃO
 
     if (descricao.length > 1000) {
 
@@ -986,9 +987,7 @@ async function cadastrarServico() {
 }
 
 
-// ========================================
-// LIMPAR FORMULÁRIO DE SERVIÇO
-// ========================================
+
 
 function limparFormularioServico() {
 
@@ -1002,9 +1001,7 @@ function limparFormularioServico() {
 }
 
 
-// ========================================
-// ADICIONAR PEÇA AO SERVIÇO
-// ========================================
+
 
 async function adicionarPecaAoServico() {
 
@@ -1014,7 +1011,6 @@ async function adicionarPecaAoServico() {
 
     const quantidade = $("quantidadeServicoPeca").value;
 
-    // VALIDAR CAMPOS
 
     if (
         idServico === "" ||
@@ -1027,7 +1023,6 @@ async function adicionarPecaAoServico() {
         return;
     }
 
-    // VALIDAR IDs
 
     if (
         !Number.isInteger(Number(idServico)) ||
@@ -1041,7 +1036,6 @@ async function adicionarPecaAoServico() {
         return;
     }
 
-    // VALIDAR QUANTIDADE
 
     if (
         !Number.isInteger(Number(quantidade)) ||
@@ -1053,7 +1047,6 @@ async function adicionarPecaAoServico() {
         return;
     }
 
-    // VALIDAR QUANTIDADE DISPONÍVEL NO ESTOQUE
 
     const estoqueDisponivel = Number(
         $("idPecaServico").selectedOptions[0]?.dataset.estoque || 0
@@ -1130,9 +1123,7 @@ async function adicionarPecaAoServico() {
 }
 
 
-// ========================================
-// LIMPAR FORMULÁRIO DE PEÇAS DO SERVIÇO
-// ========================================
+
 
 function limparFormularioServicoPeca() {
 
@@ -1146,9 +1137,7 @@ function limparFormularioServicoPeca() {
 }
 
 
-// ========================================
-// CARREGAR NÍVEIS DE ACESSO
-// ========================================
+
 
 async function carregarNiveisAcesso() {
 
@@ -1185,9 +1174,7 @@ async function carregarNiveisAcesso() {
 }
 
 
-// ========================================
-// LISTAR FUNCIONÁRIOS
-// ========================================
+
 
 async function carregarFuncionarios() {
 
@@ -1259,9 +1246,7 @@ async function carregarFuncionarios() {
 }
 
 
-// ========================================
-// CADASTRAR OU ATUALIZAR FUNCIONÁRIO
-// ========================================
+
 
 async function salvarFuncionario(evento) {
 
@@ -1329,9 +1314,7 @@ async function salvarFuncionario(evento) {
 }
 
 
-// ========================================
-// EDITAR FUNCIONÁRIO
-// ========================================
+
 
 function editarFuncionario(id) {
 
@@ -1366,9 +1349,7 @@ function editarFuncionario(id) {
 }
 
 
-// ========================================
-// INATIVAR FUNCIONÁRIO
-// ========================================
+
 
 async function inativarFuncionario(id) {
 
@@ -1407,9 +1388,6 @@ async function inativarFuncionario(id) {
 }
 
 
-// ========================================
-// LIMPAR FORMULÁRIO DE FUNCIONÁRIO
-// ========================================
 
 function limparFormularioFuncionario() {
 
@@ -1428,9 +1406,7 @@ function limparFormularioFuncionario() {
 }
 
 
-// ========================================
-// GERENCIAMENTO DE CONTAS DE ACESSO
-// ========================================
+
 
 async function carregarContas() {
 
@@ -1507,9 +1483,7 @@ async function carregarContas() {
 }
 
 
-// ========================================
-// CRIAR CONTA DE ACESSO
-// ========================================
+
 
 async function criarConta(evento) {
 
@@ -1550,9 +1524,7 @@ async function criarConta(evento) {
 }
 
 
-// ========================================
-// AJUSTAR TIPO DE CONTA
-// ========================================
+
 
 function ajustarTipoConta() {
 
@@ -1565,9 +1537,7 @@ function ajustarTipoConta() {
 }
 
 
-// ========================================
-// ATUALIZAR CONTA
-// ========================================
+
 
 async function gerirConta(id, dados) {
 
@@ -1591,9 +1561,7 @@ async function gerirConta(id, dados) {
 }
 
 
-// ========================================
-// DESATIVAR CONTA
-// ========================================
+
 
 async function desativarConta(id) {
 
@@ -1623,9 +1591,7 @@ async function desativarConta(id) {
 }
 
 
-// ========================================
-// REATIVAR CONTA
-// ========================================
+
 
 function reativarConta(id) {
 
@@ -1641,9 +1607,7 @@ function reativarConta(id) {
 }
 
 
-// ========================================
-// REDEFINIR SENHA
-// ========================================
+
 
 function redefinirSenha(id, ativo) {
 
@@ -1713,9 +1677,6 @@ function redefinirSenha(id, ativo) {
 }
 
 
-// ========================================
-// MINHA CONTA
-// ========================================
 
 async function salvarContaFuncionario(evento) {
 
@@ -1773,9 +1734,7 @@ async function salvarContaFuncionario(evento) {
 }
 
 
-// ========================================
-// NAVEGAÇÃO
-// ========================================
+
 
 function irParaSecao(idSecao) {
 
@@ -1797,9 +1756,7 @@ function irParaSecao(idSecao) {
 }
 
 
-// ========================================
-// INICIALIZAÇÃO DO PAINEL
-// ========================================
+
 
 async function iniciarFuncionario() {
 
@@ -1810,7 +1767,10 @@ async function iniciarFuncionario() {
         return;
     }
 
-    // CONTROLE DE QUANTIDADE DE PEÇAS
+    $("pesquisa-peca").addEventListener(
+        "input",
+        renderizarEstoque
+    );
 
     $("idPecaServico").addEventListener(
         "change",
@@ -1819,8 +1779,6 @@ async function iniciarFuncionario() {
 
     atualizarLimiteQuantidade();
 
-    // PERFIL DO FUNCIONÁRIO
-
     $("func-usuario").value = contaAtual.usuario;
 
     $("func-perfil").addEventListener(
@@ -1828,14 +1786,10 @@ async function iniciarFuncionario() {
         salvarContaFuncionario
     );
 
-    // FUNCIONALIDADES EXCLUSIVAS DO ADMINISTRADOR
-
     if (
         String(contaAtual.nivel).toUpperCase()
         === "ADMINISTRADOR"
     ) {
-
-        // CLIENTES — ACESSO EXCLUSIVO DO ADMINISTRADOR
 
         $("menu-clientes").hidden = false;
 
@@ -1844,8 +1798,6 @@ async function iniciarFuncionario() {
         $("clientes").hidden = false;
 
         carregarClientes();
-
-        // GERENCIAMENTO DE FUNCIONÁRIOS
 
         $("menu-funcionarios").hidden = false;
 
@@ -1859,8 +1811,6 @@ async function iniciarFuncionario() {
         carregarNiveisAcesso();
 
         carregarFuncionarios();
-
-        // GERENCIAMENTO DE CONTAS
 
         $("menu-contas").hidden = false;
 
@@ -1880,8 +1830,6 @@ async function iniciarFuncionario() {
 
         carregarContas();
     }
-
-    // CARREGAR DADOS DO PAINEL
 
     await Promise.all([
 

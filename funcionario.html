@@ -13,7 +13,6 @@
 
 <body>
 
-    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
@@ -67,11 +66,9 @@
 
     </aside>
 
-    <!-- CONTEÚDO -->
 
     <main class="content">
 
-        <!-- TOPO -->
 
         <header class="topo" id="topo">
 
@@ -85,7 +82,6 @@
 
         </header>
 
-        <!-- CARDS -->
 
         <section class="cards">
 
@@ -94,7 +90,6 @@
                 <span id="ordens-abertas">0</span>
             </div>
 
-            <!-- CARD EXCLUSIVO DO ADMINISTRADOR -->
 
             <div class="card" id="card-clientes" hidden>
                 <h3>Clientes</h3>
@@ -108,7 +103,6 @@
 
         </section>
 
-        <!-- ORDENS -->
 
         <section class="box" id="ordens">
 
@@ -139,7 +133,6 @@
 
         </section>
 
-        <!-- CLIENTES - EXCLUSIVO DO ADMINISTRADOR -->
 
         <section class="box" id="clientes" hidden>
 
@@ -165,39 +158,35 @@
 
         </section>
 
-        <!-- ESTOQUE -->
-
         <section class="box" id="estoque">
 
             <div class="titulo-box">
                 <h2>Estoque</h2>
             </div>
 
+
             <div class="form-estoque">
 
-                <input
-                    type="text"
-                    id="nomePeca"
-                    placeholder="Nome da peça">
+                <input type="text" id="nomePeca" placeholder="Nome da peça">
 
-                <input
-                    type="number"
-                    id="quantidadePeca"
-                    placeholder="Quantidade">
+                <input type="number" id="quantidadePeca" placeholder="Quantidade">
 
-                <input
-                    type="number"
-                    id="estoqueMinimoPeca"
-                    placeholder="Estoque mínimo">
+                <input type="number" id="estoqueMinimoPeca" placeholder="Estoque mínimo">
 
-                <input
-                    type="number"
-                    id="valorUnitarioPeca"
-                    placeholder="Valor unitário">
+                <input type="number" id="valorUnitarioPeca" placeholder="Valor unitário">
 
                 <button onclick="cadastrarPeca()">
                     Cadastrar peça
                 </button>
+
+            </div>
+
+            <div class="pesquisa-estoque">
+
+                <input type="search" id="pesquisa-peca" placeholder="Pesquisar peça pelo nome..."
+                    aria-label="Pesquisar peça pelo nome" autocomplete="off">
+
+                <span id="contador-pecas" role="status"></span>
 
             </div>
 
@@ -222,7 +211,6 @@
 
         </section>
 
-        <!-- SERVIÇOS -->
 
         <section class="box" id="servicos">
 
@@ -232,10 +220,7 @@
 
             <div class="form-servico">
 
-                <select
-                    id="idOrdemServico"
-                    aria-label="Selecione a ordem de serviço"
-                    required>
+                <select id="idOrdemServico" aria-label="Selecione a ordem de serviço" required>
 
                     <option value="">
                         Selecione a ordem de serviço
@@ -243,10 +228,7 @@
 
                 </select>
 
-                <select
-                    id="idFuncionarioServico"
-                    aria-label="Selecione o funcionário"
-                    required>
+                <select id="idFuncionarioServico" aria-label="Selecione o funcionário" required>
 
                     <option value="">
                         Selecione o funcionário
@@ -254,16 +236,9 @@
 
                 </select>
 
-                <input
-                    type="text"
-                    id="descricaoServico"
-                    placeholder="Descrição do serviço"
-                    maxlength="1000">
+                <input type="text" id="descricaoServico" placeholder="Descrição do serviço" maxlength="1000">
 
-                <input
-                    type="number"
-                    id="custoServico"
-                    placeholder="Custo">
+                <input type="number" id="custoServico" placeholder="Custo">
 
                 <button onclick="cadastrarServico()">
                     Cadastrar serviço
@@ -289,7 +264,6 @@
 
             </table>
 
-            <!-- PEÇAS USADAS NO SERVIÇO -->
 
             <div class="titulo-box espaco-topo">
                 <h2>Peças usadas no serviço</h2>
@@ -297,10 +271,7 @@
 
             <div class="form-servico-peca">
 
-                <select
-                    id="idServicoPeca"
-                    aria-label="Selecione o serviço"
-                    required>
+                <select id="idServicoPeca" aria-label="Selecione o serviço" required>
 
                     <option value="">
                         Selecione o serviço
@@ -308,10 +279,7 @@
 
                 </select>
 
-                <select
-                    id="idPecaServico"
-                    aria-label="Selecione a peça"
-                    required>
+                <select id="idPecaServico" aria-label="Selecione a peça" required>
 
                     <option value="">
                         Selecione a peça
@@ -319,10 +287,7 @@
 
                 </select>
 
-                <input
-                    type="number"
-                    id="quantidadeServicoPeca"
-                    placeholder="Quantidade">
+                <input type="number" id="quantidadeServicoPeca" placeholder="Quantidade">
 
                 <button onclick="adicionarPecaAoServico()">
                     Adicionar peça ao serviço
@@ -332,7 +297,6 @@
 
         </section>
 
-        <!-- GERENCIAMENTO DE FUNCIONÁRIOS -->
 
         <section class="box" id="funcionarios" hidden>
 
@@ -347,16 +311,9 @@
 
             <form class="form-funcionario" id="funcionario-form">
 
-                <input
-                    type="hidden"
-                    id="funcionario-id">
+                <input type="hidden" id="funcionario-id">
 
-                <input
-                    type="text"
-                    id="funcionario-nome"
-                    placeholder="Nome do funcionário"
-                    maxlength="100"
-                    required>
+                <input type="text" id="funcionario-nome" placeholder="Nome do funcionário" maxlength="100" required>
 
                 <select id="funcionario-nivel" required>
 
@@ -366,19 +323,13 @@
 
                 </select>
 
-                <button
-                    type="submit"
-                    id="btn-salvar-funcionario">
+                <button type="submit" id="btn-salvar-funcionario">
 
                     Cadastrar funcionário
 
                 </button>
 
-                <button
-                    type="button"
-                    id="btn-cancelar-edicao"
-                    onclick="limparFormularioFuncionario()"
-                    hidden>
+                <button type="button" id="btn-cancelar-edicao" onclick="limparFormularioFuncionario()" hidden>
 
                     Cancelar edição
 
@@ -411,7 +362,6 @@
 
         </section>
 
-        <!-- MINHA CONTA -->
 
         <section class="box" id="minha-conta">
 
@@ -421,25 +371,12 @@
 
             <form class="form-servico" id="func-perfil">
 
-                <input
-                    id="func-usuario"
-                    placeholder="Usuário"
-                    required
-                    maxlength="100">
+                <input id="func-usuario" placeholder="Usuário" required maxlength="100">
 
-                <input
-                    id="func-senha"
-                    type="password"
-                    placeholder="Senha atual"
-                    required
+                <input id="func-senha" type="password" placeholder="Senha atual" required
                     autocomplete="current-password">
 
-                <input
-                    id="func-nova"
-                    type="password"
-                    placeholder="Nova senha (opcional)"
-                    minlength="8"
-                    maxlength="72"
+                <input id="func-nova" type="password" placeholder="Nova senha (opcional)" minlength="8" maxlength="72"
                     autocomplete="new-password">
 
                 <button type="submit">
@@ -452,7 +389,6 @@
 
         </section>
 
-        <!-- GERENCIAMENTO DE CONTAS -->
 
         <section class="box" id="contas" hidden>
 
@@ -479,27 +415,12 @@
 
                 </select>
 
-                <input
-                    id="conta-titular"
-                    type="number"
-                    min="1"
-                    placeholder="ID do titular"
-                    required>
+                <input id="conta-titular" type="number" min="1" placeholder="ID do titular" required>
 
-                <input
-                    id="conta-usuario"
-                    placeholder="Usuário do funcionário"
-                    maxlength="100"
-                    required>
+                <input id="conta-usuario" placeholder="Usuário do funcionário" maxlength="100" required>
 
-                <input
-                    id="conta-senha"
-                    type="password"
-                    placeholder="Senha inicial"
-                    minlength="8"
-                    maxlength="72"
-                    required
-                    autocomplete="new-password">
+                <input id="conta-senha" type="password" placeholder="Senha inicial" minlength="8" maxlength="72"
+                    required autocomplete="new-password">
 
                 <button type="submit">
                     Criar conta
@@ -536,18 +457,12 @@
     </main>
 
 
-    <!-- ======================================== -->
-    <!-- MODAL DE VISUALIZAÇÃO DO MOTIVO DA REVISÃO -->
-    <!-- ======================================== -->
 
-    <dialog
-        id="modal-motivo-revisao"
-        class="modal-motivo-revisao"
-        aria-labelledby="modal-motivo-titulo">
+
+    <dialog id="modal-motivo-revisao" class="modal-motivo-revisao" aria-labelledby="modal-motivo-titulo">
 
         <form method="dialog" class="modal-motivo-form">
 
-            <!-- CABEÇALHO DO MODAL -->
 
             <div class="modal-motivo-cabecalho">
 
@@ -555,10 +470,7 @@
                     Motivo da revisão
                 </h2>
 
-                <button
-                    type="submit"
-                    class="modal-motivo-fechar"
-                    aria-label="Fechar janela">
+                <button type="submit" class="modal-motivo-fechar" aria-label="Fechar janela">
 
                     &times;
 
@@ -567,7 +479,6 @@
             </div>
 
 
-            <!-- INFORMAÇÕES DA ORDEM -->
 
             <div class="modal-motivo-resumo">
 
@@ -598,7 +509,6 @@
             </div>
 
 
-            <!-- MOTIVO INFORMADO PELO CLIENTE -->
 
             <div class="modal-motivo-conteudo">
 
@@ -613,14 +523,10 @@
             </div>
 
 
-            <!-- BOTÃO DE FECHAMENTO -->
 
             <div class="modal-motivo-acoes">
 
-                <button
-                    type="submit"
-                    class="modal-motivo-btn"
-                    autofocus>
+                <button type="submit" class="modal-motivo-btn" autofocus>
 
                     Fechar
 
@@ -633,7 +539,6 @@
     </dialog>
 
 
-    <!-- SCRIPTS -->
 
     <script src="auth.js"></script>
     <script src="funcionario.js"></script>
