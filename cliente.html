@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Área do Cliente</title>
+
+    <link rel="stylesheet" href="cliente.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div>
+            <h2>Helix</h2>
+
+            <p class="sub">
+                Área do Cliente
+            </p>
+        </div>
+
+        <nav>
+
+            <a class="ativo" href="#"
+               onclick="event.preventDefault();irParaSecao('topo')">
+                Dashboard
+            </a>
+
+            <a href="#"
+               onclick="event.preventDefault();irParaSecao('veiculos')">
+                Meus veículos
+            </a>
+
+            <a href="#"
+               onclick="event.preventDefault();irParaSecao('revisoes')">
+                Revisões
+            </a>
+
+            <a href="#"
+               onclick="event.preventDefault();irParaSecao('historico')">
+                Histórico
+            </a>
+
+            <a href="#"
+               onclick="event.preventDefault();irParaSecao('perfil')">
+                Perfil
+            </a>
+
+        </nav>
+
+        <a class="logout" href="index.html"
+           onclick="event.preventDefault();sair()">
+            Sair
+        </a>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+
+    <main class="content">
+
+        <!-- TOPO -->
+
+        <header class="topo" id="topo">
+
+            <div>
+                <h1>Bem-vindo!</h1>
+
+                <p>
+                    Gerencie seus veículos, acompanhe revisões
+                    e visualize seu histórico.
+                </p>
+            </div>
+
+        </header>
+
+        <!-- CARDS -->
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Veículos</h3>
+                <span id="total-veiculos">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Serviços ativos</h3>
+                <span id="servicos-ativos">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Próxima revisão</h3>
+                <span>—</span>
+            </div>
+
+        </section>
+
+        <!-- VEÍCULOS -->
+
+        <section class="box" id="veiculos">
+
+            <div class="titulo-box">
+                <h2>Meus veículos</h2>
+            </div>
+
+            <div class="form-carro">
+
+                <input
+                    type="hidden"
+                    id="id"
+                    value="0">
+
+                <input
+                    type="hidden"
+                    id="idCliente">
+
+                <input
+                    type="text"
+                    id="placa"
+                    placeholder="Placa">
+
+                <input
+                    type="text"
+                    id="marca"
+                    placeholder="Marca">
+
+                <input
+                    type="text"
+                    id="modelo"
+                    placeholder="Modelo">
+
+                <input
+                    type="number"
+                    id="ano"
+                    placeholder="Ano">
+
+                <input
+                    type="text"
+                    id="cor"
+                    placeholder="Cor">
+
+                <button onclick="adicionarCarro()">
+                    Adicionar veículo
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID Cliente</th>
+                        <th>Placa</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Ano</th>
+                        <th>Cor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-carros">
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- REVISÕES -->
+
+        <section class="box" id="revisoes">
+
+            <div class="titulo-box">
+                <h2>Próximas revisões</h2>
+            </div>
+
+            <div class="form-ordem">
+
+                <!-- SELEÇÃO DE VEÍCULOS -->
+
+                <select
+                    id="idCarroOrdem"
+                    aria-label="Selecione seu veículo"
+                    required>
+
+                    <option value="">
+                        Selecione seu veículo
+                    </option>
+
+                </select>
+
+                <!-- SELEÇÃO DE FUNCIONÁRIOS -->
+
+                <select
+                    id="idFuncionarioOrdem"
+                    aria-label="Selecione o funcionário"
+                    required>
+
+                    <option value="">
+                        Selecione o funcionário
+                    </option>
+
+                </select>
+
+                <!-- DATA DA REVISÃO -->
+
+                <input
+                    type="date"
+                    id="dataOrdem">
+
+                <button
+                    type="button"
+                    onclick="abrirOrdem()">
+
+                    Agendar revisão
+
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Veículo</th>
+                        <th>Serviço</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-ordens">
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <section class="box" id="historico">
+
+            <div class="titulo-box">
+                <h2>Histórico de serviços</h2>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Veículo</th>
+                        <th>Serviço</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-historico">
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- PERFIL -->
+
+        <section class="box perfil-box" id="perfil">
+
+            <div class="titulo-box">
+                <h2>Meu perfil</h2>
+            </div>
+
+            <form id="perfil-form" class="perfil-grid">
+
+                <div>
+
+                    <label for="perfil-nome">
+                        Nome
+                    </label>
+
+                    <input
+                        id="perfil-nome"
+                        required
+                        maxlength="100">
+
+                </div>
+
+                <div>
+
+                    <label for="perfil-email">
+                        Email
+                    </label>
+
+                    <input
+                        id="perfil-email"
+                        type="email"
+                        required
+                        maxlength="100">
+
+                </div>
+
+                <div>
+
+                    <label for="perfil-telefone">
+                        Telefone
+                    </label>
+
+                    <input
+                        id="perfil-telefone"
+                        type="tel"
+                        required
+                        maxlength="20">
+
+                </div>
+
+                <div>
+
+                    <label for="perfil-senha">
+                        Senha atual (obrigatória)
+                    </label>
+
+                    <input
+                        id="perfil-senha"
+                        type="password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+                <div>
+
+                    <label for="perfil-nova">
+                        Nova senha (opcional)
+                    </label>
+
+                    <input
+                        id="perfil-nova"
+                        type="password"
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password">
+
+                </div>
+
+                <button class="salvar-btn" type="submit">
+                    Salvar alterações
+                </button>
+
+            </form>
+
+            <button
+                class="salvar-btn"
+                type="button"
+                onclick="desativarMinhaConta()">
+
+                Desativar minha conta
+
+            </button>
+
+            <p id="perfil-msg" role="status"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================== -->
+    <!-- MODAL DE AGENDAMENTO DE REVISÃO -->
+    <!-- ======================================== -->
+
+    <dialog
+        id="modal-revisao"
+        class="modal-revisao"
+        aria-labelledby="modal-revisao-titulo">
+
+        <form id="form-modal-revisao">
+
+            <!-- CABEÇALHO DO MODAL -->
+
+            <div class="modal-cabecalho">
+
+                <h2 id="modal-revisao-titulo">
+                    Agendar revisão
+                </h2>
+
+                <button
+                    type="button"
+                    id="fechar-modal-revisao"
+                    class="modal-fechar"
+                    aria-label="Fechar janela">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <p class="modal-descricao">
+
+                Confira os dados do agendamento e informe
+                o motivo da revisão do seu veículo.
+
+            </p>
+
+
+            <!-- RESUMO DO AGENDAMENTO -->
+
+            <div class="modal-resumo">
+
+                <div class="modal-info">
+
+                    <span>Veículo selecionado</span>
+
+                    <strong id="modal-veiculo">—</strong>
+
+                </div>
+
+                <div class="modal-info">
+
+                    <span>Funcionário responsável</span>
+
+                    <strong id="modal-funcionario">—</strong>
+
+                </div>
+
+                <div class="modal-info">
+
+                    <span>Data da revisão</span>
+
+                    <strong id="modal-data">—</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOTIVO DA REVISÃO -->
+
+            <div class="modal-campo">
+
+                <label for="motivoRevisao">
+
+                    Motivo da revisão *
+
+                </label>
+
+                <textarea
+                    id="motivoRevisao"
+                    name="motivo"
+                    rows="6"
+                    maxlength="1000"
+                    placeholder="Descreva os problemas apresentados pelo veículo ou o motivo da revisão..."
+                    aria-describedby="contador-motivo"
+                    required
+                    autofocus></textarea>
+
+                <div
+                    class="contador-caracteres"
+                    id="contador-motivo">
+
+                    0 / 1000 caracteres
+
+                </div>
+
+            </div>
+
+
+            <!-- MENSAGEM DE ERRO -->
+
+            <p
+                id="modal-revisao-msg"
+                class="modal-mensagem"
+                role="alert"></p>
+
+
+            <!-- BOTÕES DO MODAL -->
+
+            <div class="modal-acoes">
+
+                <button
+                    type="button"
+                    id="cancelar-modal-revisao"
+                    class="modal-btn-cancelar">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                    type="submit"
+                    id="confirmar-modal-revisao"
+                    class="modal-btn-confirmar">
+
+                    Confirmar revisão
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="auth.js"></script>
+    <script src="cliente.js"></script>
+
+</body>
+
+</html>

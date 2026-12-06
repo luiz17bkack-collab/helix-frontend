@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Área do Funcionário</title>
+
+    <link rel="stylesheet" href="funcionario.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div>
+            <h2>Helix</h2>
+
+            <p class="sub">
+                Área do Funcionário
+            </p>
+        </div>
+
+        <nav>
+
+            <a class="ativo" href="#" onclick="event.preventDefault();irParaSecao('topo')">
+                Dashboard
+            </a>
+
+            <a href="#" onclick="event.preventDefault();irParaSecao('ordens')">
+                Ordens de serviço
+            </a>
+
+            <a id="menu-clientes" href="#" onclick="event.preventDefault();irParaSecao('clientes')" hidden>
+                Clientes
+            </a>
+
+            <a href="#" onclick="event.preventDefault();irParaSecao('estoque')">
+                Estoque
+            </a>
+
+            <a href="#" onclick="event.preventDefault();irParaSecao('servicos')">
+                Serviços
+            </a>
+
+            <a id="menu-funcionarios" href="#funcionarios" hidden>
+                Gerenciar funcionários
+            </a>
+
+            <a href="#minha-conta">
+                Minha conta
+            </a>
+
+            <a id="menu-contas" href="#contas" hidden>
+                Gerenciar contas
+            </a>
+
+        </nav>
+
+        <a class="logout" href="index.html" onclick="event.preventDefault();sair()">
+            Sair
+        </a>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+
+    <main class="content">
+
+        <!-- TOPO -->
+
+        <header class="topo" id="topo">
+
+            <div>
+                <h1>Painel do Funcionário</h1>
+
+                <p>
+                    Gerencie ordens, serviços e estoque da oficina.
+                </p>
+            </div>
+
+        </header>
+
+        <!-- CARDS -->
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Ordens abertas</h3>
+                <span id="ordens-abertas">0</span>
+            </div>
+
+            <!-- CARD EXCLUSIVO DO ADMINISTRADOR -->
+
+            <div class="card" id="card-clientes" hidden>
+                <h3>Clientes</h3>
+                <span id="total-clientes">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Peças em estoque</h3>
+                <span id="total-pecas">0</span>
+            </div>
+
+        </section>
+
+        <!-- ORDENS -->
+
+        <section class="box" id="ordens">
+
+            <div class="titulo-box">
+                <h2>Ordens de serviço</h2>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nº da Ordem</th>
+                        <th>Veículo</th>
+                        <th>Placa</th>
+                        <th>Ano</th>
+                        <th>Funcionário</th>
+                        <th>Data</th>
+                        <th>Motivo da revisão</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-ordens-funcionario">
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- CLIENTES - EXCLUSIVO DO ADMINISTRADOR -->
+
+        <section class="box" id="clientes" hidden>
+
+            <div class="titulo-box">
+                <h2>Clientes cadastrados</h2>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-clientes">
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- ESTOQUE -->
+
+        <section class="box" id="estoque">
+
+            <div class="titulo-box">
+                <h2>Estoque</h2>
+            </div>
+
+            <div class="form-estoque">
+
+                <input
+                    type="text"
+                    id="nomePeca"
+                    placeholder="Nome da peça">
+
+                <input
+                    type="number"
+                    id="quantidadePeca"
+                    placeholder="Quantidade">
+
+                <input
+                    type="number"
+                    id="estoqueMinimoPeca"
+                    placeholder="Estoque mínimo">
+
+                <input
+                    type="number"
+                    id="valorUnitarioPeca"
+                    placeholder="Valor unitário">
+
+                <button onclick="cadastrarPeca()">
+                    Cadastrar peça
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Peça</th>
+                        <th>Quantidade</th>
+                        <th>Mínimo</th>
+                        <th>Valor</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-estoque">
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- SERVIÇOS -->
+
+        <section class="box" id="servicos">
+
+            <div class="titulo-box">
+                <h2>Serviços executados</h2>
+            </div>
+
+            <div class="form-servico">
+
+                <select
+                    id="idOrdemServico"
+                    aria-label="Selecione a ordem de serviço"
+                    required>
+
+                    <option value="">
+                        Selecione a ordem de serviço
+                    </option>
+
+                </select>
+
+                <select
+                    id="idFuncionarioServico"
+                    aria-label="Selecione o funcionário"
+                    required>
+
+                    <option value="">
+                        Selecione o funcionário
+                    </option>
+
+                </select>
+
+                <input
+                    type="text"
+                    id="descricaoServico"
+                    placeholder="Descrição do serviço"
+                    maxlength="1000">
+
+                <input
+                    type="number"
+                    id="custoServico"
+                    placeholder="Custo">
+
+                <button onclick="cadastrarServico()">
+                    Cadastrar serviço
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nº do Serviço</th>
+                        <th>Nº da Ordem</th>
+                        <th>Funcionário</th>
+                        <th>Descrição</th>
+                        <th>Custo</th>
+                        <th>Peças utilizadas</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-servicos">
+                </tbody>
+
+            </table>
+
+            <!-- PEÇAS USADAS NO SERVIÇO -->
+
+            <div class="titulo-box espaco-topo">
+                <h2>Peças usadas no serviço</h2>
+            </div>
+
+            <div class="form-servico-peca">
+
+                <select
+                    id="idServicoPeca"
+                    aria-label="Selecione o serviço"
+                    required>
+
+                    <option value="">
+                        Selecione o serviço
+                    </option>
+
+                </select>
+
+                <select
+                    id="idPecaServico"
+                    aria-label="Selecione a peça"
+                    required>
+
+                    <option value="">
+                        Selecione a peça
+                    </option>
+
+                </select>
+
+                <input
+                    type="number"
+                    id="quantidadeServicoPeca"
+                    placeholder="Quantidade">
+
+                <button onclick="adicionarPecaAoServico()">
+                    Adicionar peça ao serviço
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- GERENCIAMENTO DE FUNCIONÁRIOS -->
+
+        <section class="box" id="funcionarios" hidden>
+
+            <div class="titulo-box">
+                <h2>Gerenciar funcionários</h2>
+            </div>
+
+            <p class="descricao-funcionarios">
+                Cadastre colaboradores, altere seus níveis de acesso
+                e gerencie a situação dos funcionários da oficina.
+            </p>
+
+            <form class="form-funcionario" id="funcionario-form">
+
+                <input
+                    type="hidden"
+                    id="funcionario-id">
+
+                <input
+                    type="text"
+                    id="funcionario-nome"
+                    placeholder="Nome do funcionário"
+                    maxlength="100"
+                    required>
+
+                <select id="funcionario-nivel" required>
+
+                    <option value="">
+                        Selecione o nível de acesso
+                    </option>
+
+                </select>
+
+                <button
+                    type="submit"
+                    id="btn-salvar-funcionario">
+
+                    Cadastrar funcionário
+
+                </button>
+
+                <button
+                    type="button"
+                    id="btn-cancelar-edicao"
+                    onclick="limparFormularioFuncionario()"
+                    hidden>
+
+                    Cancelar edição
+
+                </button>
+
+            </form>
+
+            <p id="funcionario-msg" role="status"></p>
+
+            <div class="funcionarios-tabela">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Nível de acesso</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-funcionarios">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- MINHA CONTA -->
+
+        <section class="box" id="minha-conta">
+
+            <div class="titulo-box">
+                <h2>Minha conta</h2>
+            </div>
+
+            <form class="form-servico" id="func-perfil">
+
+                <input
+                    id="func-usuario"
+                    placeholder="Usuário"
+                    required
+                    maxlength="100">
+
+                <input
+                    id="func-senha"
+                    type="password"
+                    placeholder="Senha atual"
+                    required
+                    autocomplete="current-password">
+
+                <input
+                    id="func-nova"
+                    type="password"
+                    placeholder="Nova senha (opcional)"
+                    minlength="8"
+                    maxlength="72"
+                    autocomplete="new-password">
+
+                <button type="submit">
+                    Salvar
+                </button>
+
+            </form>
+
+            <p id="func-msg" role="status"></p>
+
+        </section>
+
+        <!-- GERENCIAMENTO DE CONTAS -->
+
+        <section class="box" id="contas" hidden>
+
+            <div class="titulo-box">
+                <h2>Gerenciar contas de acesso</h2>
+            </div>
+
+            <p>
+                Vincule uma conta a um funcionário ou cliente já cadastrado.
+                Para cliente, será usado o email do cadastro.
+            </p>
+
+            <form class="form-servico" id="conta-form">
+
+                <select id="conta-tipo">
+
+                    <option value="funcionario">
+                        Funcionário
+                    </option>
+
+                    <option value="cliente">
+                        Cliente existente
+                    </option>
+
+                </select>
+
+                <input
+                    id="conta-titular"
+                    type="number"
+                    min="1"
+                    placeholder="ID do titular"
+                    required>
+
+                <input
+                    id="conta-usuario"
+                    placeholder="Usuário do funcionário"
+                    maxlength="100"
+                    required>
+
+                <input
+                    id="conta-senha"
+                    type="password"
+                    placeholder="Senha inicial"
+                    minlength="8"
+                    maxlength="72"
+                    required
+                    autocomplete="new-password">
+
+                <button type="submit">
+                    Criar conta
+                </button>
+
+            </form>
+
+            <p id="conta-msg" role="status"></p>
+
+            <div class="contas-tabela">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Usuário</th>
+                            <th>Tipo / nível</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-contas">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================== -->
+    <!-- MODAL DE VISUALIZAÇÃO DO MOTIVO DA REVISÃO -->
+    <!-- ======================================== -->
+
+    <dialog
+        id="modal-motivo-revisao"
+        class="modal-motivo-revisao"
+        aria-labelledby="modal-motivo-titulo">
+
+        <form method="dialog" class="modal-motivo-form">
+
+            <!-- CABEÇALHO DO MODAL -->
+
+            <div class="modal-motivo-cabecalho">
+
+                <h2 id="modal-motivo-titulo">
+                    Motivo da revisão
+                </h2>
+
+                <button
+                    type="submit"
+                    class="modal-motivo-fechar"
+                    aria-label="Fechar janela">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES DA ORDEM -->
+
+            <div class="modal-motivo-resumo">
+
+                <div>
+
+                    <span>
+                        Ordem de serviço
+                    </span>
+
+                    <strong id="modal-motivo-ordem">
+                        —
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Veículo
+                    </span>
+
+                    <strong id="modal-motivo-veiculo">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOTIVO INFORMADO PELO CLIENTE -->
+
+            <div class="modal-motivo-conteudo">
+
+                <h3>
+                    Motivo informado pelo cliente
+                </h3>
+
+                <p id="modal-motivo-texto">
+                    Não informado.
+                </p>
+
+            </div>
+
+
+            <!-- BOTÃO DE FECHAMENTO -->
+
+            <div class="modal-motivo-acoes">
+
+                <button
+                    type="submit"
+                    class="modal-motivo-btn"
+                    autofocus>
+
+                    Fechar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="auth.js"></script>
+    <script src="funcionario.js"></script>
+
+</body>
+
+</html>

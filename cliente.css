@@ -1,0 +1,869 @@
+/* ======================================== */
+/* CONFIGURAÇÕES GERAIS */
+/* ======================================== */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    display: flex;
+    min-height: 100vh;
+    background: #0a0a0a;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden]{
+    display: none !important;
+}
+
+/* ======================================== */
+/* SIDEBAR */
+/* ======================================== */
+
+.sidebar{
+    width: 260px;
+    background: #111;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    border-right: 1px solid rgba(255,255,255,0.05);
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    overflow-y: auto;
+}
+
+.sidebar h2{
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.sub{
+    color: #ff6b00;
+    margin-bottom: 50px;
+}
+
+.sidebar nav{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar nav a{
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.ativo{
+    background: #ff6b00;
+}
+
+.logout{
+    text-decoration: none;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    background: #1c1c1c;
+    text-align: center;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.logout:hover{
+    background: #ff6b00;
+}
+
+/* ======================================== */
+/* CONTEÚDO PRINCIPAL */
+/* ======================================== */
+
+.content{
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+    margin-left: 260px;
+}
+
+.topo{
+    margin-bottom: 40px;
+    scroll-margin-top: 30px;
+}
+
+.topo h1{
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.topo p{
+    color: #aaa;
+    line-height: 1.5;
+}
+
+/* ======================================== */
+/* CARDS DO DASHBOARD */
+/* ======================================== */
+
+.cards{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card{
+    flex: 1;
+    background: #151515;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,107,0,0.2);
+}
+
+.card h3{
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.card span{
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* ======================================== */
+/* SEÇÕES */
+/* ======================================== */
+
+.box{
+    background: #151515;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,107,0,0.2);
+    margin-bottom: 30px;
+    scroll-margin-top: 30px;
+    overflow-x: auto;
+}
+
+.titulo-box{
+    margin-bottom: 20px;
+}
+
+/* ======================================== */
+/* TABELAS */
+/* ======================================== */
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td{
+    padding: 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+th{
+    color: #aaa;
+}
+
+.status{
+    color: #ff6b00;
+    font-weight: bold;
+}
+
+.ok{
+    color: #4cff88;
+    font-weight: bold;
+}
+
+.inativo{
+    color: #ff4c4c;
+    font-weight: bold;
+}
+
+/* ======================================== */
+/* FORMULÁRIOS */
+/* ======================================== */
+
+.form-carro,
+.form-ordem{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.form-carro input,
+.form-ordem input,
+.form-ordem select{
+    flex: 1;
+    min-width: 180px;
+    min-height: 48px;
+
+    padding: 15px;
+
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    background: #1c1c1c;
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-carro input::placeholder,
+.form-ordem input::placeholder{
+    color: #888;
+}
+
+.form-carro input:focus,
+.form-ordem input:focus,
+.form-ordem select:focus{
+    border-color: #ff6b00;
+}
+
+/* ======================================== */
+/* SELETORES */
+/* ======================================== */
+
+.form-ordem select{
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.form-ordem select option{
+    background: #1c1c1c;
+    color: white;
+}
+
+.form-ordem select:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-ordem select:has(option[value=""]:checked){
+    color: #aaa;
+}
+
+.form-ordem input[type="date"]{
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+/* ======================================== */
+/* BOTÕES DOS FORMULÁRIOS */
+/* ======================================== */
+
+.form-carro button,
+.form-ordem button{
+    padding: 15px 25px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #ff6b00;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-carro button:hover,
+.form-ordem button:hover{
+    background: #e65c00;
+    transform: scale(1.03);
+}
+
+button:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ======================================== */
+/* BOTÕES DE EXCLUSÃO E CANCELAMENTO */
+/* ======================================== */
+
+.btn-excluir{
+    padding: 10px 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #b91c1c;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-excluir:hover{
+    background: #991b1b;
+    transform: scale(1.05);
+}
+
+/* ======================================== */
+/* PERFIL DO CLIENTE */
+/* ======================================== */
+
+.perfil-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.perfil-grid div{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.perfil-grid label{
+    font-size: 14px;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.perfil-grid input{
+    width: 100%;
+    min-width: 0;
+
+    padding: 15px;
+
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    background: #1c1c1c;
+    color: white;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.perfil-grid input:focus{
+    border-color: #ff6b00;
+}
+
+/* ======================================== */
+/* BOTÕES DO PERFIL */
+/* ======================================== */
+
+.salvar-btn{
+    padding: 15px 25px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #ff6b00;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.salvar-btn:hover{
+    background: #e65c00;
+}
+
+.perfil-grid .salvar-btn{
+    align-self: end;
+}
+
+#perfil > .salvar-btn{
+    background: #b91c1c;
+}
+
+#perfil > .salvar-btn:hover{
+    background: #991b1b;
+}
+
+#perfil-msg{
+    margin-top: 20px;
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.5;
+}
+
+/* ======================================== */
+/* MODAL DE AGENDAMENTO DE REVISÃO */
+/* ======================================== */
+
+.modal-revisao{
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: 600px;
+    max-width: calc(100% - 30px);
+    max-height: calc(100dvh - 30px);
+
+    padding: 30px;
+
+    background: #151515;
+    color: white;
+
+    border: 1px solid rgba(255,107,0,0.4);
+    border-radius: 18px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+
+    overflow-y: auto;
+    color-scheme: dark;
+}
+
+.modal-revisao:not([open]){
+    display: none;
+}
+
+.modal-revisao[open]{
+    animation: abrir-modal 0.25s ease-out;
+}
+
+/* ======================================== */
+/* FUNDO DO MODAL */
+/* ======================================== */
+
+.modal-revisao::backdrop{
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+}
+
+body:has(.modal-revisao[open]){
+    overflow: hidden;
+}
+
+@keyframes abrir-modal{
+
+    from{
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ======================================== */
+/* FORMULÁRIO DO MODAL */
+/* ======================================== */
+
+#form-modal-revisao{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ======================================== */
+/* CABEÇALHO DO MODAL */
+/* ======================================== */
+
+.modal-cabecalho{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.modal-cabecalho h2{
+    font-size: 26px;
+    color: white;
+}
+
+.modal-fechar{
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #252525;
+    color: #aaa;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-fechar:not(:disabled):hover{
+    background: #b91c1c;
+    color: white;
+}
+
+.modal-descricao{
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ======================================== */
+/* RESUMO DO AGENDAMENTO */
+/* ======================================== */
+
+.modal-resumo{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    padding: 20px;
+
+    background: #1c1c1c;
+
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.modal-info{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.modal-info:first-child{
+    grid-column: 1 / -1;
+}
+
+.modal-info span{
+    color: #aaa;
+    font-size: 13px;
+}
+
+.modal-info strong{
+    color: white;
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ======================================== */
+/* CAMPO MOTIVO DA REVISÃO */
+/* ======================================== */
+
+.modal-campo{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-campo label{
+    color: #ddd;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#motivoRevisao{
+    width: 100%;
+    min-height: 160px;
+    max-height: 350px;
+
+    padding: 15px;
+
+    background: #1c1c1c;
+    color: white;
+
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+
+    resize: vertical;
+    outline: none;
+
+    transition: border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+#motivoRevisao::placeholder{
+    color: #888;
+}
+
+#motivoRevisao:focus{
+    border-color: #ff6b00;
+    box-shadow: 0 0 0 3px rgba(255,107,0,0.1);
+}
+
+#motivoRevisao:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ======================================== */
+/* CONTADOR DE CARACTERES */
+/* ======================================== */
+
+.contador-caracteres{
+    color: #aaa;
+    font-size: 12px;
+    text-align: right;
+}
+
+.contador-caracteres.proximo-limite{
+    color: #ff6b00;
+    font-weight: bold;
+}
+
+.contador-caracteres.limite-atingido{
+    color: #ff4c4c;
+    font-weight: bold;
+}
+
+/* ======================================== */
+/* MENSAGENS DO MODAL */
+/* ======================================== */
+
+.modal-mensagem{
+    color: #ff6666;
+    font-size: 14px;
+    line-height: 1.5;
+
+    padding: 12px;
+
+    background: rgba(185,28,28,0.12);
+
+    border: 1px solid rgba(255,76,76,0.25);
+    border-radius: 8px;
+}
+
+.modal-mensagem:empty{
+    display: none;
+}
+
+/* ======================================== */
+/* BOTÕES DO MODAL */
+/* ======================================== */
+
+.modal-acoes{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.modal-btn-cancelar,
+.modal-btn-confirmar{
+    min-height: 48px;
+
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-btn-cancelar{
+    background: #252525;
+    border: 1px solid #444;
+}
+
+.modal-btn-cancelar:not(:disabled):hover{
+    background: #353535;
+}
+
+.modal-btn-confirmar{
+    background: #ff6b00;
+    border: 1px solid #ff6b00;
+}
+
+.modal-btn-confirmar:not(:disabled):hover{
+    background: #e65c00;
+    border-color: #e65c00;
+}
+
+.modal-revisao button:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.modal-revisao button:focus-visible{
+    outline: 2px solid #ff6b00;
+    outline-offset: 3px;
+}
+
+/* ======================================== */
+/* RESPONSIVIDADE - TABLETS */
+/* ======================================== */
+
+@media(max-width: 900px){
+
+    .sidebar{
+        width: 210px;
+        padding: 20px;
+    }
+
+    .sidebar h2{
+        font-size: 26px;
+    }
+
+    .content{
+        margin-left: 210px;
+        padding: 20px;
+    }
+
+    .cards{
+        flex-wrap: wrap;
+    }
+
+    .card{
+        min-width: 150px;
+    }
+
+    .topo h1{
+        font-size: 32px;
+    }
+
+    .perfil-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================================== */
+/* RESPONSIVIDADE - CELULARES */
+/* ======================================== */
+
+@media(max-width: 600px){
+
+    body{
+        flex-direction: column;
+    }
+
+    .sidebar{
+        position: relative;
+        width: 100%;
+    }
+
+    .sidebar nav{
+        margin-bottom: 20px;
+    }
+
+    .sub{
+        margin-bottom: 20px;
+    }
+
+    .content{
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .box{
+        padding: 20px;
+    }
+
+    .cards{
+        flex-direction: column;
+    }
+
+    .form-carro,
+    .form-ordem{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-carro input,
+    .form-ordem input,
+    .form-ordem select{
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-carro button,
+    .form-ordem button,
+    .salvar-btn{
+        width: 100%;
+    }
+
+    /* MODAL EM DISPOSITIVOS MÓVEIS */
+
+    .modal-revisao{
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .modal-cabecalho h2{
+        font-size: 22px;
+    }
+
+    .modal-resumo{
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    #motivoRevisao{
+        min-height: 140px;
+        font-size: 16px;
+    }
+
+    .modal-acoes{
+        flex-direction: column-reverse;
+    }
+
+    .modal-btn-cancelar,
+    .modal-btn-confirmar{
+        width: 100%;
+    }
+}
+
+/* ======================================== */
+/* ACESSIBILIDADE - REDUZIR ANIMAÇÕES */
+/* ======================================== */
+
+@media(prefers-reduced-motion: reduce){
+
+    .modal-revisao[open]{
+        animation: none;
+    }
+
+    .modal-revisao button,
+    #motivoRevisao{
+        transition: none;
+    }
+}

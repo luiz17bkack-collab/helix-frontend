@@ -1,0 +1,207 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    color: white;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.75),
+            rgba(0,0,0,0.75)
+        ),
+        url("gtr r35.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* HEADER */
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+}
+
+.logo{
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff6b00;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+}
+
+/* MAIN */
+
+main{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 85vh;
+    padding: 0 80px;
+}
+
+/* HERO */
+
+.hero{
+    width: 50%;
+}
+
+.hero h1{
+    font-size: 70px;
+    color: #ff6b00;
+    margin-bottom: 20px;
+}
+
+.hero p{
+    font-size: 22px;
+    color: #ddd;
+    max-width: 500px;
+    line-height: 1.5;
+}
+
+/* LOGIN */
+
+.login-area{
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.login-box{
+    width: 400px;
+    padding: 40px;
+    border-radius: 15px;
+
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* TIPO LOGIN */
+
+.tipo-login{
+    display: flex;
+    gap: 10px;
+}
+
+.tipo{
+    flex: 1;
+    padding: 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    background: #222;
+    color: white;
+}
+
+.ativo{
+    background: #ff6b00;
+    color: black;
+    font-weight: bold;
+}
+
+/* FORM */
+
+.login-box h2{
+    text-align: center;
+}
+
+.login-box input{
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.btn-login{
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ff6b00;
+    color: black;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.links{
+    display: flex;
+    justify-content: space-between;
+}
+
+.links a{
+    color: #ff6b00;
+    text-decoration: none;
+}
+
+/* FORMULÁRIOS */
+
+.form-login{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+[hidden]{
+    display: none !important;
+}
+
+#mensagem-login{
+    font-size: 14px;
+    color: white;
+    line-height: 1.5;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 760px){
+
+    main{
+        flex-direction: column;
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .hero,
+    .login-area{
+        width: 100%;
+    }
+
+    .hero h1{
+        font-size: 40px;
+    }
+
+    .login-box{
+        width: 100%;
+    }
+
+    header{
+        padding: 20px;
+    }
+}

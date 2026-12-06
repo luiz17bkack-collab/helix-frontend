@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - HELIX</title>
+
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            HELIX
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Voltar
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- LADO ESQUERDO -->
+
+        <section class="hero">
+
+            <h1>
+                Oficina Premium
+            </h1>
+
+            <p>
+                Sistema moderno para gerenciamento
+                de clientes, veículos, ordens de serviço
+                e estoque automotivo.
+            </p>
+
+        </section>
+
+        <!-- LOGIN -->
+
+        <section class="login-area">
+
+            <div class="login-box">
+
+                <div class="tipo-login">
+
+                    <button class="tipo ativo"
+                            id="btnFuncionario">
+
+                        Funcionário
+
+                    </button>
+
+                    <button class="tipo"
+                            id="btnCliente">
+
+                        Cliente
+
+                    </button>
+
+                </div>
+
+                <h2>Entrar</h2>
+
+                <form id="form-login" class="form-login">
+
+                    <input
+                        type="text"
+                        id="email"
+                        placeholder="Usuário"
+                        autocomplete="username"
+                        required>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Senha"
+                        autocomplete="current-password"
+                        required>
+
+                    <button class="btn-login" type="submit">
+                        Entrar
+                    </button>
+
+                </form>
+
+                <div class="links">
+
+                    <a href="#" id="criar-conta" hidden>
+                        Criar conta de cliente
+                    </a>
+
+                </div>
+
+                <!-- CADASTRO DE CLIENTE -->
+
+                <form id="cadastro" class="form-login" hidden>
+
+                    <h3>Criar conta</h3>
+
+                    <input
+                        id="cad-nome"
+                        placeholder="Nome"
+                        maxlength="100"
+                        required>
+
+                    <input
+                        id="cad-telefone"
+                        type="tel"
+                        placeholder="Telefone"
+                        maxlength="20"
+                        required>
+
+                    <input
+                        id="cad-email"
+                        type="email"
+                        placeholder="Email"
+                        maxlength="100"
+                        required>
+
+                    <input
+                        id="cad-senha"
+                        type="password"
+                        placeholder="Senha (mínimo 8 caracteres)"
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password"
+                        required>
+
+                    <button class="btn-login" type="submit">
+                        Cadastrar
+                    </button>
+
+                </form>
+
+                <p id="mensagem-login" role="status"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
